@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prédicteur Baccarat</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090909;
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  color: #d4af37;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #151212;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  color: #d4af37;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+select,
+button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #d4af37;
+  font-size: 16px;
+}
+
+select {
+  background: #0d0d0d;
+  color: white;
+}
+
+button {
+  background: #8b1830;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a8203d;
+}
+
+.result {
+  display: none;
+  text-align: center;
+}
+
+.result h2 {
+  color: #d4af37;
+}
+
+.value {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 10px 0 20px;
+}
+
+.green {
+  color: #27d17f;
+}
+
+.red {
+  color: #ff5263;
+}
+
+.history {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.history-item {
+  background: #0d0d0d;
+  padding: 10px;
+  border-bottom: 1px solid #333;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 PRÉDICTEUR DE BACCARAT</h1>
+
+<div class="card">
+
+<label>🏦 Bank Card</label>
+<select id="bankCard">
+  <option value="A">A</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+  <option value="9">9</option>
+  <option value="10">10</option>
+  <option value="J">J</option>
+  <option value="Q">Q</option>
+  <option value="K">K</option>
+</select>
+
+<label>🔢 Total 1</label>
+<select id="total1">
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+  <option value="9">9</option>
+</select>
+
+<button onclick="analyser()">ANALYSER</button>
+
+</div>
+
+<div class="card result" id="result">
+
+<h2>RÉSULTAT</h2>
+
+<p>Bank Card</p>
+<div class="value" id="bankResult"></div>
+
+<p>Total 1 Pair</p>
+<div class="value" id="pairResult"></div>
+
+<p>Total +/- 10.5</p>
+<div class="value" id="overResult"></div>
+
+</div>
+
+<div class="card">
+
+<h2 style="color:#d4af37;">📜 Historique</h2>
+
+<div class="history" id="history">
+  Aucune analyse.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function analyser() {
+
+  const bank = document.getElementById("bankCard").value;
+  const total = parseInt(document.getElementById("total1").value);
+
+  const pair = total % 2 === 0 ? "OUI" : "NON";
+  const over = total > 10.5 ? "+ 10.5" : "- 10.5";
+
+  document.getElementById("bankResult").textContent = bank;
+
+  document.getElementById("pairResult").textContent = pair;
+  document.getElementById("pairResult").className =
+    "value " + (pair === "OUI" ? "green" : "red");
+
+  document.getElementById("overResult").textContent = over;
+
+  document.getElementById("result").style.display = "block";
+
+  const history = document.getElementById("history");
+
+  if (history.textContent === "Aucune analyse.") {
+    history.innerHTML = "";
+  }
+
+  const item = document.createElement("div");
+  item.className = "history-item";
+
+  item.textContent =
+    "Bank: " + bank +
+    " | Total: " + total +
+    " | Pair: " + pair +
+    " | " + over;
+
+  history.prepend(item);
+}
+
+</script>
+
+</body>
+</html>
